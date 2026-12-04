@@ -62,8 +62,13 @@ function getFallbackSvg(group) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
+function getAssetBase() {
+  return window.__ASSET_BASE__ || "";
+}
+
 function getPhotoSrc(sp) {
-  return sp.local_image || sp.image_url || getFallbackSvg(sp.group);
+  if (sp.local_image) return getAssetBase() + sp.local_image;
+  return sp.image_url || getFallbackSvg(sp.group);
 }
 
 function formatYear(y) {
@@ -108,12 +113,18 @@ function savePinnedToStorage(item) {
 
 async function init() {
   try {
-    const [atlasRes, srcRes] = await Promise.all([
-      fetch("data/species_atlas.json"),
-      fetch("data/sources.json")
-    ]);
-    const atlasJson = await atlasRes.json();
-    const srcJson = await srcRes.json();
+    let atlasJson = window.__ATLAS_DATA__;
+    let srcJson = window.__SOURCES_DATA__;
+
+    if (!atlasJson || !srcJson) {
+      const base = getAssetBase();
+      const [atlasRes, srcRes] = await Promise.all([
+        fetch(base + "data/species_atlas.json"),
+        fetch(base + "data/sources.json")
+      ]);
+      atlasJson = await atlasRes.json();
+      srcJson = await srcRes.json();
+    }
 
     const pinned = loadPinnedFromStorage();
     STATE.species = [...(atlasJson.species || []), ...pinned];
@@ -128,7 +139,7 @@ async function init() {
     document.getElementById("cardsGrid").innerHTML = `
       <div class="panel-card" style="grid-column:1/-1; border-left:5px solid #e11d48;">
         <h3>Unable to load Atlas Data</h3>
-        <p>Please launch the Atlas via the provided <strong>launcher.py</strong>, <strong>Launch_India_Atlas.bat</strong>, or a local web server (browsers block <code>fetch()</code> on raw <code>file://</code> URLs).</p>
+        <p>Please open the ready-to-launch <strong>Index.html</strong> (or serve via <strong>web_deploy_launcher.py</strong> / <strong>launcher.py</strong>).</p>
         <pre>${escapeHtml(err.message)}</pre>
       </div>`;
   }

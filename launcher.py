@@ -203,7 +203,7 @@ def run_gui(port: int = 0, auto_open: bool = True):
             messagebox.showinfo(
                 "Web Deployment Bundle Ready",
                 f"Static web deployment bundle exported to:\n{ROOT_DIR / 'dist'}\n\n"
-                "You can also run Launch_Web_Deploy.bat (or web_deploy_launcher.py) for direct LAN/cloud web serving."
+                "You can also open index.html directly in any browser or run web_deploy_launcher.py for direct LAN/cloud web serving."
             )
         except Exception as exc:
             messagebox.showerror("Build Failed", str(exc))
