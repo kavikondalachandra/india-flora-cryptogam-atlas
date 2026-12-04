@@ -252,9 +252,24 @@ def build_dataset(download_photos: bool = True, force_images: bool = False, work
     }
 
     ATLAS_DATA_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_bundle_js()
     elapsed = time.time() - t0
     print(f"Done in {elapsed:.1f}s -> {ATLAS_DATA_PATH}")
     print(f"Photos cached locally: {with_local}/{len(enriched)} | Remote URLs: {with_remote}/{len(enriched)} | GBIF matched: {with_gbif}/{len(enriched)}")
+
+
+def write_bundle_js():
+    sources_path = ATLAS_DATA_PATH.parent / "sources.json"
+    bundle_path = ATLAS_DATA_PATH.parent / "atlas_bundle.js"
+    atlas_raw = ATLAS_DATA_PATH.read_text(encoding="utf-8")
+    sources_raw = sources_path.read_text(encoding="utf-8")
+    bundle_content = (
+        "// Auto-generated offline/direct-launch data bundle for Index.html\n"
+        f"window.__ATLAS_DATA__ = {atlas_raw};\n"
+        f"window.__SOURCES_DATA__ = {sources_raw};\n"
+    )
+    bundle_path.write_text(bundle_content, encoding="utf-8")
+    print(f"Updated direct-launch bundle -> {bundle_path}")
 
 
 if __name__ == "__main__":
@@ -262,5 +277,9 @@ if __name__ == "__main__":
     parser.add_argument("--no-download", action="store_true", help="Skip downloading local image cache")
     parser.add_argument("--force-images", action="store_true", help="Re-download existing local thumbnails")
     parser.add_argument("--workers", type=int, default=10, help="Concurrent HTTP workers")
+    parser.add_argument("--bundle-only", action="store_true", help="Regenerate atlas_bundle.js from existing JSON files")
     args = parser.parse_args()
-    build_dataset(download_photos=not args.no_download, force_images=args.force_images, workers=args.workers)
+    if args.bundle_only:
+        write_bundle_js()
+    else:
+        build_dataset(download_photos=not args.no_download, force_images=args.force_images, workers=args.workers)
