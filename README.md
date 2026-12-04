@@ -4,6 +4,9 @@
 
 An interactive, colorful, cross-platform visual Atlas documenting India's **Botanical Plants, Algae, Lichens, and Fungi** from earliest classical & historical records up to 2026 — spanning all **28 States & 8 Union Territories**, including the **Western & Eastern Himalayas**, **Andaman & Nicobar Islands**, and **Lakshadweep Islands**.
 
+## Instant Launch (Zero Setup)
+- **Ready-to-Launch `Index.html`**: Simply double-click **`Index.html`** (at the project root) in any browser on Windows, macOS, or Linux! All **159 species**, **159 locally cached photographs**, and **institutional citations** are pre-bundled via `atlas/data/atlas_bundle.js`, so it works immediately over `file://` with no `.bat` file or server required. *(Internet connection enables ESRI Satellite/Terrain map tiles and Live GBIF India searches.)*
+
 ## Features
 - **Verified Photographs & Offline-Ready Cache**: Every cataloged taxon includes verified photography cached locally in `atlas/assets/photos/` plus remote Wikipedia/Wikimedia Commons & GBIF taxonomy links.
 - **Full Multi-Dimensional Classification Filters**:
@@ -17,15 +20,10 @@ An interactive, colorful, cross-platform visual Atlas documenting India's **Bota
 - **Live GBIF India Explorer (55,000+ Taxa)**: Query live georeferenced Indian observations with field photos directly from `api.gbif.org` (`country=IN`) and pin new species straight into your Atlas Gallery & ESRI Map.
 - **Analytics, Discovery Timeline & Institutional Citations**: Breakdowns and full bibliographic references citing **BSI, IIFM, Wadia Institute (WIHG), MoEFCC, FSI, ICFRE, State Forest Departments, State/City Gazetteers, Research Reports & GBIF**.
 
-## Quick Launch (Desktop GUI)
-- **Windows**: Double-click `Launch_India_Atlas.bat`
-- **macOS / Linux**: Run `./launch_india_atlas.sh` (or `python3 launcher.py`)
-
-## Direct Web Deployment Launcher (Local, LAN & Cloud)
-- **Windows**: Double-click `Launch_Web_Deploy.bat`
-- **macOS / Linux**: Run `./launch_web_deploy.sh` (or `python3 web_deploy_launcher.py`)
-- **Cloud PaaS / Docker**: Automatically binds `0.0.0.0:$PORT`, serves `/` directly from `atlas/`, exposes `/healthz`, and includes `Procfile`, `Dockerfile`, `netlify.toml`, and `vercel.json`.
-- **Static Bundle Export**: Run `python web_deploy_launcher.py --build-dist` to generate a ready-to-upload `dist/` folder for Netlify Drop, Vercel, Cloudflare Pages, or GitHub Pages.
+## Optional GUI & Web Deployment Launchers
+- **Desktop GUI Launcher**: Run `python launcher.py` (or `./launch_india_atlas.sh` on macOS/Linux)
+- **Direct Web Deployment Server (Local, LAN & Cloud)**: Run `python web_deploy_launcher.py` (or `./launch_web_deploy.sh`)
+- **Cloud PaaS / Docker / Static Hosting**: Includes `Procfile`, `Dockerfile`, `netlify.toml`, and `vercel.json`, plus `python web_deploy_launcher.py --build-dist` to generate a ready-to-upload `dist/` folder.
 
 ## Refresh / Re-Enrich Dataset & Photos
 Run via the GUI Launcher's **Refresh** button or directly:
