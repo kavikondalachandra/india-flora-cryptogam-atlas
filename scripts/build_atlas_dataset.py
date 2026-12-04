@@ -264,7 +264,7 @@ def write_bundle_js():
     atlas_raw = ATLAS_DATA_PATH.read_text(encoding="utf-8")
     sources_raw = sources_path.read_text(encoding="utf-8")
     bundle_content = (
-        "// Auto-generated offline/direct-launch data bundle for Index.html\n"
+        "// Auto-generated offline/direct-launch data bundle for index.html\n"
         f"window.__ATLAS_DATA__ = {atlas_raw};\n"
         f"window.__SOURCES_DATA__ = {sources_raw};\n"
     )

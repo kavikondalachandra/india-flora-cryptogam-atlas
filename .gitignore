@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
 dist/
+_site/
 .DS_Store
 Thumbs.db

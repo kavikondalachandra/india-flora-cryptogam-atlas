@@ -1,4 +1,4 @@
-// Auto-generated offline/direct-launch data bundle for Index.html
+// Auto-generated offline/direct-launch data bundle for index.html
 window.__ATLAS_DATA__ = {
   "generated_at": "2026-12-01T11:00:08Z",
   "concept_and_design": "Concept & Design by K.S. Chandra, 2026 (kavikondalaschandra@gmail.com)",

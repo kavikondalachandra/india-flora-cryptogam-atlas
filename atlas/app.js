@@ -104,10 +104,14 @@ function loadPinnedFromStorage() {
 }
 
 function savePinnedToStorage(item) {
-  const existing = loadPinnedFromStorage();
-  if (!existing.some(x => x.id === item.id)) {
-    existing.push(item);
-    localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(existing));
+  try {
+    const existing = loadPinnedFromStorage();
+    if (!existing.some(x => x.id === item.id)) {
+      existing.push(item);
+      localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(existing));
+    }
+  } catch {
+    // Ignore storage quota or privacy-mode restrictions
   }
 }
 
